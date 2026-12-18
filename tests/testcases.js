@@ -31,17 +31,17 @@
   function loadAll() {
     // Falls embedded.js Daten gesetzt hat, nutzen wir die direkt (file://-Support).
     if (window.STEUER_DATA && window.STEUER_DATA.bund) {
-      const out = { bund: window.STEUER_DATA.bund };
+      const out = { bund: window.STEUER_DATA.bund, bund2027: window.STEUER_DATA.bund2027 };
       Object.assign(out, window.STEUER_DATA.kantone);
       return Promise.resolve(out);
     }
-    const promises = [loadJson('../data/bundessteuer_2026.json')];
+    const promises = [loadJson('../data/bundessteuer_2026.json'), loadJson('../data/bundessteuer_2027.json')];
     SteuerValidate.KANTONE.forEach(function (k) {
       promises.push(loadJson('../data/kanton_' + k.toLowerCase() + '.json'));
     });
     return Promise.all(promises).then(function (arr) {
-      const out = { bund: arr[0] };
-      SteuerValidate.KANTONE.forEach(function (k, i) { out[k] = arr[i + 1]; });
+      const out = { bund: arr[0], bund2027: arr[1] };
+      SteuerValidate.KANTONE.forEach(function (k, i) { out[k] = arr[i + 2]; });
       return out;
     });
   }
@@ -292,6 +292,16 @@
         ['Zürich']);
       assert(!v.valid, 'sollte invalid sein');
       assert(v.errors.some(function (e) { return /vermoegen/i.test(e); }), 'Fehler erwaehnt Vermoegen nicht');
+    });
+
+    // Test 24: Bund 2027 (ESTV Rundschreiben 220): 100k ledig = 1506.30 + 6.60 * 176 = 2667.90,
+    // 60k verheiratet = 238 + 2.00 * 63 = 364, ab 797 500 (ledig) 11.5 % vom ganzen Einkommen
+    add('Bund 2027: Tarif nach Ausgleich kalte Progression (ESTV RS 220)', function () {
+      assert(all.bund2027 && all.bund2027.jahr === 2027, 'bund2027 fehlt');
+      assert(approxEqual(SteuerCalc.calcBundessteuer(all.bund2027, 100000, 'ledig'), 2667.90), '100k ledig');
+      assert(approxEqual(SteuerCalc.calcBundessteuer(all.bund2027, 60000, 'verheiratet'), 364), '60k verh.');
+      assert(approxEqual(SteuerCalc.calcBundessteuer(all.bund2027, 1000000, 'ledig'), 115000), '1 Mio ledig');
+      assert(SteuerCalc.calcBundessteuer(all.bund2027, 80000, 'ledig') < SteuerCalc.calcBundessteuer(all.bund, 80000, 'ledig'), '2027 < 2026');
     });
 
     return tests;

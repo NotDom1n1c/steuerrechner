@@ -74,3 +74,8 @@ Bei Tarif-Update fuer ein neues Jahr:
 5. Mind. drei Berechnungen manuell gegen den ESTV-Online-Rechner pruefen
    (Toleranz 2 %).
 6. Diese Datei aktualisieren mit neuem Abrufdatum.
+
+## Direkte Bundessteuer 2027
+
+- ESTV, Rundschreiben 2-220-D-2026 vom 22.09.2026: Ausgleich der kalten Progression, Tarif 2027 (Art. 36 DBG), abgerufen 18.12.2026: https://www.estv.admin.ch/dam/de/sd-web/sqbIsYvx0tZg/2-220-D-2026-de.pdf
+- Tarif 2025 gilt unveraendert fuer 2026 (Spalte 2026 im selben Rundschreiben).

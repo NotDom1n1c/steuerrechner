@@ -438,3 +438,6 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
+
+.field-note { display: block; margin-top: .35rem; font-size: .75rem; line-height: 1.35; color: var(--muted, #6b6760); }
+.field-note[hidden] { display: none; }

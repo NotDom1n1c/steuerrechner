@@ -1,5 +1,5 @@
 {
-  "jahr": 2025,
+  "jahr": 2026,
   "waehrung": "CHF",
   "quelle": "ESTV – direkte Bundessteuer (DBG Art. 36), Grunddaten Tarife",
   "abgerufen": "2026-06-08",
@@ -174,5 +174,6 @@
       "satz": 0.115,
       "ueber": 940900
     }
-  ]
+  ],
+  "hinweis": "Tarif 2025 gilt unverändert auch 2026 (letzter Ausgleich der kalten Progression vor 2027)."
 }

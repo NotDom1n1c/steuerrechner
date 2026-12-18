@@ -12,6 +12,7 @@ const dataDir = path.join(__dirname, '..', 'data');
 const out = path.join(dataDir, 'embedded.js');
 
 const bund = JSON.parse(fs.readFileSync(path.join(dataDir, 'bundessteuer_2026.json'), 'utf8'));
+const bund2027 = JSON.parse(fs.readFileSync(path.join(dataDir, 'bundessteuer_2027.json'), 'utf8'));
 const kantone = {};
 fs.readdirSync(dataDir).forEach(function (f) {
   const m = /^kanton_([a-z]{2})\.json$/.exec(f);
@@ -26,6 +27,7 @@ const banner = '// AUTO-GENERIERT von scripts/generate_embedded.js. Bitte nicht 
 const content = banner +
   'window.STEUER_DATA = {\n' +
   '  bund: ' + JSON.stringify(bund) + ',\n' +
+  '  bund2027: ' + JSON.stringify(bund2027) + ',\n' +
   '  kantone: ' + JSON.stringify(kantone) + '\n' +
   '};\n';
 

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="src/css/reset.css">
-  <link rel="stylesheet" href="src/css/main.css?v=7">
+  <link rel="stylesheet" href="src/css/main.css?v=8">
 </head>
 <body data-theme="light">
 
@@ -71,6 +71,15 @@
             <option value="ledig">Ledig</option>
             <option value="verheiratet">Verheiratet (gemeinsam)</option>
           </select>
+        </div>
+
+        <div class="field">
+          <label for="steuerjahr">Steuerjahr</label>
+          <select id="steuerjahr" name="steuerjahr">
+            <option value="2026">2026</option>
+            <option value="2027">2027 (Bund neu)</option>
+          </select>
+          <small id="jahr-hinweis" class="field-note" hidden>Bund: Tarif 2027 nach Ausgleich der kalten Progression (ESTV, 22.09.2026). Kantone und Gemeinden: noch Stand 2025/2026.</small>
         </div>
 
         <div class="field">
@@ -265,14 +274,14 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 
 <!-- Inline-Fallback für file:// (lädt Daten als window.STEUER_DATA, falls fetch() blockiert ist) -->
-<script src="data/embedded.js?v=5"></script>
+<script src="data/embedded.js?v=6"></script>
 
 <!-- Eigene Module -->
 <script src="src/js/validate.js?v=6"></script>
 <script src="src/js/calc.js?v=6"></script>
 <script src="src/js/storage.js?v=6"></script>
 <script src="src/js/chart.js?v=6"></script>
-<script src="src/js/main.js?v=7"></script>
+<script src="src/js/main.js?v=8"></script>
 
 </body>
 </html>

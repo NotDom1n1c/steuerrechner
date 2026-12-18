@@ -31,6 +31,7 @@
     // Wenn embedded.js bereits Daten gesetzt hat, bevorzugt nutzen (file:// support).
     if (window.STEUER_DATA && window.STEUER_DATA.bund && window.STEUER_DATA.kantone) {
       state.bundData = window.STEUER_DATA.bund;
+      state.bundYears = { 2026: window.STEUER_DATA.bund, 2027: window.STEUER_DATA.bund2027 || window.STEUER_DATA.bund };
       Object.keys(window.STEUER_DATA.kantone).forEach(function (k) {
         state.kantone[k] = window.STEUER_DATA.kantone[k];
       });
@@ -38,7 +39,8 @@
       return Promise.resolve();
     }
     const promises = [
-      loadJson('data/bundessteuer_2026.json').then(function (d) { state.bundData = d; })
+      loadJson('data/bundessteuer_2026.json').then(function (d) { state.bundData = d; state.bundYears = state.bundYears || {}; state.bundYears[2026] = d; }),
+      loadJson('data/bundessteuer_2027.json').then(function (d) { state.bundYears = state.bundYears || {}; state.bundYears[2027] = d; })
     ];
     KANTONE.forEach(function (kt) {
       promises.push(
@@ -681,6 +683,12 @@
     });
     document.getElementById('gemeinde').addEventListener('change', debouncedRechnen);
     document.getElementById('zivilstand').addEventListener('change', debouncedRechnen);
+    document.getElementById('steuerjahr').addEventListener('change', function () {
+      const y = this.value;
+      if (state.bundYears && state.bundYears[y]) state.bundData = state.bundYears[y];
+      document.getElementById('jahr-hinweis').hidden = y !== '2027';
+      debouncedRechnen();
+    });
     document.getElementById('konfession').addEventListener('change', debouncedRechnen);
     document.getElementById('saeule3a').addEventListener('input', debouncedRechnen);
     document.getElementById('vermoegen').addEventListener('input', debouncedRechnen);
