@@ -11,4 +11,4 @@ labels:
 images:
   - name: app-image
     newName: ghcr.io/notdom1n1c/steuerrechner
-    newTag: sha-eb4ebc8
+    newTag: sha-b3e47a4
